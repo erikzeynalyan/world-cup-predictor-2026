@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>World Cup Predictor 2026</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="background-overlay"></div>
+
+    <main class="container">
+
+        <div class="card fade-in">
+
+            <div class="logo">
+                🏆
+            </div>
+
+            <h1>
+                World Cup Predictor 2026
+            </h1>
+
+            <label class="section-title">
+
+                Ընտրիր քո անունը
+
+            </label>
+
+            <div class="players">
+                                <label class="player-card">
+
+                    <input type="radio" name="player" value="Erik">
+
+                    <span>👤 Erik</span>
+
+                </label>
+
+                <label class="player-card">
+
+                    <input type="radio" name="player" value="Boyov">
+
+                    <span>👤 Boyov</span>
+
+                </label>
+
+                <label class="player-card">
+
+                    <input type="radio" name="player" value="Hayko">
+
+                    <span>👤 Hayko</span>
+
+                </label>
+
+                <label class="player-card">
+
+                    <input type="radio" name="player" value="Kerop">
+
+                    <span>👤 Kerop</span>
+
+                </label>
+
+                <label class="player-card">
+
+                    <input type="radio" name="player" value="Tigo">
+
+                    <span>👤 Tigo</span>
+
+                </label>
+
+            </div>
+
+            <button id="startBtn">
+
+                🚀 Սկսել
+
+            </button>
+
+        </div>
+
+    </main>
+       <!-- MATCHES SCREEN -->
+
+<main class="container matches-screen hidden" id="matchesScreen">
+
+    <div class="card fade-in">
+
+        <h1>
+            ⚽ Knockout Stage
+        </h1>
+
+        <div id="matchesContainer"></div>
+
+        <button id="submitBtn" class="submit-btn">
+            ✅ Ուղարկել կանխատեսումները
+        </button>
+        <div id="successMessage" class="success-message hidden">
+             ✅ Կանխատեսումները հաջողությամբ ուղարկվեցին
+    </div>
+
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

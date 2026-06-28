@@ -1,0 +1,666 @@
+/* ==========================================
+   World Cup Predictor 2026
+   Version 2.0
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:"Segoe UI",Arial,sans-serif;
+
+    background:#081529;
+
+    color:#fff;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    background-image:url("../assets/background/background.png");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+}
+
+/* ===========================
+   BACKGROUND
+=========================== */
+
+.background-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(4,10,25,.72);
+
+    backdrop-filter:blur(4px);
+
+    z-index:1;
+
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+
+.container{
+
+    position:relative;
+
+    z-index:2;
+
+    width:100%;
+
+    max-width:700px;
+
+    margin:auto;
+
+    padding:35px 18px;
+
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.card{
+
+    background:rgba(20,35,60,.55);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:28px;
+
+    padding:35px 28px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.logo{
+
+    text-align:center;
+
+    font-size:72px;
+
+}
+
+h1{
+
+    text-align:center;
+
+    margin-top:15px;
+
+    margin-bottom:30px;
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.section-title{
+
+    display:block;
+
+    margin-bottom:18px;
+
+    font-size:20px;
+
+    font-weight:600;
+
+}
+/* ===========================
+   PLAYER CARDS
+=========================== */
+
+.players{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.player-card{
+
+    display:block;
+
+    cursor:pointer;
+
+}
+
+.player-card input{
+
+    display:none;
+
+}
+
+.player-card span{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:58px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.08);
+
+    border:2px solid transparent;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.player-card:hover span{
+
+    background:rgba(255,255,255,.16);
+
+    transform:translateY(-2px);
+
+}
+
+.player-card input:checked + span{
+
+    border-color:#FFD54A;
+
+    background:rgba(255,213,74,.18);
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+button{
+
+    width:100%;
+
+    border:none;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    border-radius:16px;
+
+    transition:.25s;
+
+}
+
+#startBtn{
+
+    margin-top:28px;
+
+    padding:18px;
+
+    background:linear-gradient(90deg,#2563EB,#7C3AED);
+
+}
+
+#startBtn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.30);
+
+}
+
+.submit-btn{
+
+    margin-top:30px;
+
+    padding:18px;
+
+    background:linear-gradient(90deg,#16A34A,#22C55E);
+
+}
+
+.submit-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.30);
+
+}
+/* ===========================
+   MATCHES SCREEN
+=========================== */
+
+.matches-screen{
+
+    display:none;
+
+}
+
+.matches-screen.active{
+
+    display:block;
+
+}
+
+/* ===========================
+   MATCH CARD
+=========================== */
+
+.match-card{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.10);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:24px;
+
+    padding:24px;
+
+    margin:0 auto 24px;
+
+    max-width:520px;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.30);
+
+    transition:.25s;
+
+}
+
+.match-card:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.match-date{
+
+    text-align:center;
+
+    color:#FFD54A;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+    letter-spacing:.5px;
+
+}
+
+.team-name{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    margin:14px 0;
+
+}
+
+.flag{
+
+    width:32px;
+
+    height:24px;
+
+    border-radius:4px;
+
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+
+    flex-shrink:0;
+
+}
+/* ===========================
+   SCORE AREA
+=========================== */
+
+.score-row{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin:16px 0;
+
+}
+
+.score{
+
+    width:68px;
+
+    height:68px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.14);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#FFFFFF;
+
+}
+
+.score-btn{
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#2563EB;
+
+    color:#FFFFFF;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.score-btn:hover{
+
+    background:#3B82F6;
+
+    transform:scale(1.08);
+
+}
+
+.score-btn:active{
+
+    transform:scale(.95);
+
+}
+
+.vs{
+
+    text-align:center;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#FFD54A;
+
+    margin:8px 0 12px;
+
+}
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+.fade-in{
+
+    animation:fadeIn .45s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   HELPERS
+=========================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.visible{
+
+    display:block;
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#081529;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#365a9d;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#4d79c7;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:768px){
+
+    .container{
+
+        padding:20px 12px;
+
+    }
+
+    .card{
+
+        padding:24px 18px;
+
+    }
+
+    h1{
+
+        font-size:28px;
+
+    }
+
+    .logo{
+
+        font-size:58px;
+
+    }
+
+    .team-name{
+
+        font-size:20px;
+
+    }
+
+    .flag{
+
+        width:32px;
+
+         height:24px;
+
+        border-radius:4px;
+
+        box-shadow:0 2px 6px rgba(0,0,0,.25);
+
+         flex-shrink:0;
+
+    }
+
+    .score{
+
+        width:58px;
+
+        height:58px;
+
+        font-size:28px;
+
+    }
+
+    .score-btn{
+
+        width:44px;
+
+        height:44px;
+
+        font-size:24px;
+
+    }
+
+}
+/* ===========================
+   SUCCESS MESSAGE
+=========================== */
+
+.success-message{
+
+    margin-top:20px;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    background:#16a34a;
+
+    color:white;
+
+    opacity:0;
+
+    transform:translateY(10px);
+
+    transition:.35s;
+
+}
+
+.success-message.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+/* ===========================
+   DATE HEADER
+=========================== */
+
+.date-header{
+
+    max-width:520px;
+
+    margin:40px auto 18px;
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#FFD54A;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    padding-bottom:12px;
+
+    border-bottom:2px solid rgba(255,213,74,.35);
+
+}
